@@ -11,6 +11,9 @@ import { ProtectedRoute } from '../components/ProtectedRoute';
 import { RoleProtectedRoute } from '../components/RoleProtectedRoute';
 import { caminhoPainel } from '../components/Sidebar';
 import { useAuth, type TipoUsuario } from '../contexts/AuthContext';
+import { FormularioDoacao } from '../components/FormularioDoacao';
+import { GerenciarAnuncios } from '../components/GerenciarAnuncios';
+import { PainelLayout } from '../components/PainelLayout';
 
 function IrParaMeuPainel() {
   const { usuario } = useAuth();
@@ -42,6 +45,16 @@ export function AppRoutes() {
           element={<RoleProtectedRoute tiposPermitidos={[tipo]}><PainelPerfil tipo={tipo} /></RoleProtectedRoute>}
         />
       ))}
+      <Route path="/painel/doador/publicar" element={
+        <RoleProtectedRoute tiposPermitidos={['DOADOR']}>
+          <PainelLayout><FormularioDoacao /></PainelLayout>
+        </RoleProtectedRoute>
+      } />
+      <Route path="/painel/doador/anuncios" element={
+        <RoleProtectedRoute tiposPermitidos={['DOADOR']}>
+          <PainelLayout><GerenciarAnuncios /></PainelLayout>
+        </RoleProtectedRoute>
+      } />
       <Route path="/acesso-negado" element={<ProtectedRoute><AcessoNegado /></ProtectedRoute>} />
       <Route path="/aprovacao-pendente" element={<ProtectedRoute><AprovacaoPendente /></ProtectedRoute>} />
       <Route path="*" element={

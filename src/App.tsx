@@ -1,17 +1,19 @@
 import { BrowserRouter } from 'react-router-dom';
-import { Header } from './components/Header';
-import { Footer } from './components/Footer';
 import { AuthProvider } from './contexts/AuthContext';
+import { LayoutPrincipal } from './components/LayoutPrincipal';
 import { AppRoutes } from './routes';
+import { CicloDoacaoProvider } from './contexts/CicloDoacaoContext';
 
 export default function App() {
   return (
     <AuthProvider>
+      <CicloDoacaoProvider>
       <BrowserRouter>
-        <Header />
-        <main id="conteudo" className="main-content"><AppRoutes /></main>
-        <Footer />
+        <LayoutPrincipal>
+          <AppRoutes />
+        </LayoutPrincipal>
       </BrowserRouter>
+      </CicloDoacaoProvider>
     </AuthProvider>
   );
 }

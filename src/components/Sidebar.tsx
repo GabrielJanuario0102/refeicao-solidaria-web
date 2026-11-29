@@ -17,6 +17,10 @@ export function Sidebar() {
       <p className="painel-sidebar-titulo">Minha área</p>
       <nav className="painel-menu">
         <NavLink to={caminhoPainel[usuario.tipo]} end>Visão geral</NavLink>
+        {usuario.tipo === 'DOADOR' && <>
+          <NavLink to="/painel/doador/publicar">Publicar doação</NavLink>
+          <NavLink to="/painel/doador/anuncios">Meus anúncios</NavLink>
+        </>}
         <NavLink to="/">Página inicial</NavLink>
       </nav>
     </aside>
