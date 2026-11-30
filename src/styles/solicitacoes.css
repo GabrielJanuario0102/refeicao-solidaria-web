@@ -1,0 +1,7 @@
+.solicitacoes-card{background:#fff;border:1px solid #dee8e4;border-radius:14px;padding:24px;max-width:1050px}
+.solicitacoes-card h1{margin-top:0}.solicitacoes-card label{display:block;margin:12px 0 6px;font-weight:600}
+.solicitacoes-card input{box-sizing:border-box;width:100%;max-width:560px;border:1px solid #9ba9a4;border-radius:8px;padding:10px;font:inherit}
+.solicitacoes-lista{display:grid;gap:12px;margin-top:18px}.solicitacoes-item{border:1px solid #dbe6e0;border-radius:10px;padding:16px}
+.solicitacoes-item h2{font-size:1.13rem;margin:0 0 6px}.solicitacoes-acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.solicitacoes-erro{color:#a31919;background:#fff1f1;padding:10px;border-radius:6px}.solicitacoes-sucesso{color:#165b39;background:#e9f7ee;padding:10px;border-radius:6px}
+.solicitacoes-nota{font-size:.875rem;color:#4a6057;margin-top:20px}

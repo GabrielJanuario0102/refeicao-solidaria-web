@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { useCicloDoacao } from '../contexts/CicloDoacaoContext';
+import { useFluxoSolicitacoes } from '../contexts/FluxoSolicitacoesContext';
 import type { DadosAnuncio, Anuncio } from '../contexts/regrasDoacao';
 import '../styles/doacoes.css';
 
@@ -11,6 +12,7 @@ function apresentarData(valor: string) {
 
 export function GerenciarAnuncios() {
   const { anuncios, editar, cancelar } = useCicloDoacao();
+  const { pedidos, saldoDisponivel } = useFluxoSolicitacoes();
   const [editando, setEditando] = useState<string | null>(null);
   const [formulario, setFormulario] = useState<DadosAnuncio | null>(null);
   const [cancelando, setCancelando] = useState<string | null>(null);
@@ -53,13 +55,17 @@ export function GerenciarAnuncios() {
       {erro && <p role="alert" className="doacoes-erro">{erro}</p>}
       {anuncios.length === 0 && <p className="doacoes-vazio">Nenhuma doação cadastrada. Publique um anúncio para começar.</p>}
       <div className="doacoes-lista">
-        {anuncios.map(anuncio => (
-          <article key={anuncio.id} className="doacoes-item">
-            <div className="doacoes-topo"><h2>{anuncio.nomeAlimento}</h2><span className="doacoes-status">{anuncio.status.replaceAll('_', ' ')}</span></div>
-            <p>{anuncio.quantidadeDisponivel} porções · Retirada até {apresentarData(anuncio.horarioLimiteRetirada)}</p>
+        {anuncios.map(anuncio => {
+          const saldo = saldoDisponivel(anuncio);
+          const possuiReservas = pedidos.some(p => p.idAnuncio === anuncio.id && (p.estado === 'APROVADA' || p.estado === 'RECEBIDA'));
+          const status = anuncio.status === 'DISPONIVEL' && possuiReservas
+            ? (saldo === 0 ? 'TOTALMENTE_RESERVADA' : 'PARCIALMENTE_RESERVADA') : anuncio.status;
+          return (<article key={anuncio.id} className="doacoes-item">
+            <div className="doacoes-topo"><h2>{anuncio.nomeAlimento}</h2><span className="doacoes-status">{status.replaceAll('_', ' ')}</span></div>
+            <p>{saldo} porções disponíveis de {anuncio.quantidadeDisponivel} anunciadas · Retirada até {apresentarData(anuncio.horarioLimiteRetirada)}</p>
             <p>Conservação: {anuncio.armazenamentoConservacao}</p>
             {anuncio.motivoCancelamento && <p>Motivo: {anuncio.motivoCancelamento}</p>}
-            {anuncio.status === 'DISPONIVEL' && <div className="doacoes-acoes">
+            {anuncio.status === 'DISPONIVEL' && !possuiReservas && <div className="doacoes-acoes">
               <button type="button" className="button button-secondary" onClick={() => iniciarEdicao(anuncio)}>Editar</button>
               <button type="button" className="button button-secondary" onClick={() => { setCancelando(anuncio.id); setMotivo(''); setErro(''); }}>Cancelar doação</button>
             </div>}
@@ -84,10 +90,11 @@ export function GerenciarAnuncios() {
               <textarea id={'motivo-'+anuncio.id} required rows={2} value={motivo} onChange={e => setMotivo(e.target.value)} />
               <div className="doacoes-acoes"><button type="submit" className="button button-primary">Confirmar cancelamento</button><button type="button" className="button button-secondary" onClick={() => setCancelando(null)}>Voltar</button></div>
             </form>}
-          </article>
-        ))}
+          </article>);
+        })}
       </div>
-      <p className="doacoes-observacao">Dados demonstrativos salvos localmente; alterações não são enviadas ao servidor.</p>
+      <p className="doacoes-observacao">Dados demonstrativos salvos localmente; alterações não são enviadas ao servidor.
+      Anúncios com pedidos aprovados ficam bloqueados para edição ou cancelamento pelo fluxo demonstrativo.</p>
     </section>
   );
 }
