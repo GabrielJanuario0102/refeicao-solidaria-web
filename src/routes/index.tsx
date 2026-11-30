@@ -14,56 +14,46 @@ import { useAuth, type TipoUsuario } from '../contexts/AuthContext';
 import { FormularioDoacao } from '../components/FormularioDoacao';
 import { GerenciarAnuncios } from '../components/GerenciarAnuncios';
 import { PainelLayout } from '../components/PainelLayout';
+import { FeedDoacoes } from '../components/FeedDoacoes';
+import { MinhasSolicitacoes } from '../components/MinhasSolicitacoes';
+import { SolicitacoesRecebidas } from '../components/SolicitacoesRecebidas';
+import { ConfirmarRecebimento } from '../components/ConfirmarRecebimento';
 
 function IrParaMeuPainel() {
   const { usuario } = useAuth();
   if (!usuario) return <Navigate to="/login" replace />;
   return <Navigate to={caminhoPainel[usuario.tipo]} replace />;
 }
-
 const perfis: { tipo: TipoUsuario; caminho: string }[] = [
-  { tipo: 'DOADOR', caminho: 'doador' },
-  { tipo: 'INSTITUICAO', caminho: 'instituicao' },
-  { tipo: 'VOLUNTARIO', caminho: 'voluntario' },
-  { tipo: 'ADMIN', caminho: 'admin' },
+  { tipo: 'DOADOR', caminho: 'doador' }, { tipo: 'INSTITUICAO', caminho: 'instituicao' },
+  { tipo: 'VOLUNTARIO', caminho: 'voluntario' }, { tipo: 'ADMIN', caminho: 'admin' },
 ];
-
 export function AppRoutes() {
-  return (
-    <Routes>
-      <Route path="/" element={<Home />} />
-      <Route path="/sobre" element={<Sobre />} />
-      <Route path="/como-funciona" element={<ComoFunciona />} />
-      <Route path="/cadastro" element={<Cadastro />} />
-      <Route path="/login" element={<Login />} />
-      <Route path="/area-demo" element={<IrParaMeuPainel />} />
-      <Route path="/painel" element={<ProtectedRoute><IrParaMeuPainel /></ProtectedRoute>} />
-      {perfis.map(({ tipo, caminho }) => (
-        <Route
-          key={tipo}
-          path={`/painel/${caminho}`}
-          element={<RoleProtectedRoute tiposPermitidos={[tipo]}><PainelPerfil tipo={tipo} /></RoleProtectedRoute>}
-        />
-      ))}
-      <Route path="/painel/doador/publicar" element={
-        <RoleProtectedRoute tiposPermitidos={['DOADOR']}>
-          <PainelLayout><FormularioDoacao /></PainelLayout>
-        </RoleProtectedRoute>
-      } />
-      <Route path="/painel/doador/anuncios" element={
-        <RoleProtectedRoute tiposPermitidos={['DOADOR']}>
-          <PainelLayout><GerenciarAnuncios /></PainelLayout>
-        </RoleProtectedRoute>
-      } />
-      <Route path="/acesso-negado" element={<ProtectedRoute><AcessoNegado /></ProtectedRoute>} />
-      <Route path="/aprovacao-pendente" element={<ProtectedRoute><AprovacaoPendente /></ProtectedRoute>} />
-      <Route path="*" element={
-        <section className="container section narrow">
-          <h1>Página não encontrada</h1>
-          <p>O endereço solicitado não existe.</p>
-          <Link to="/">Voltar ao início</Link>
-        </section>
-      } />
-    </Routes>
-  );
+  return <Routes>
+    <Route path="/" element={<Home />} />
+    <Route path="/sobre" element={<Sobre />} />
+    <Route path="/como-funciona" element={<ComoFunciona />} />
+    <Route path="/cadastro" element={<Cadastro />} />
+    <Route path="/login" element={<Login />} />
+    <Route path="/area-demo" element={<IrParaMeuPainel />} />
+    <Route path="/painel" element={<ProtectedRoute><IrParaMeuPainel /></ProtectedRoute>} />
+    {perfis.map(({ tipo, caminho }) => <Route key={tipo} path={`/painel/${caminho}`}
+      element={<RoleProtectedRoute tiposPermitidos={[tipo]}><PainelPerfil tipo={tipo} /></RoleProtectedRoute>} />)}
+    <Route path="/painel/doador/publicar" element={<RoleProtectedRoute tiposPermitidos={['DOADOR']}>
+      <PainelLayout><FormularioDoacao /></PainelLayout></RoleProtectedRoute>} />
+    <Route path="/painel/doador/anuncios" element={<RoleProtectedRoute tiposPermitidos={['DOADOR']}>
+      <PainelLayout><GerenciarAnuncios /></PainelLayout></RoleProtectedRoute>} />
+    <Route path="/painel/doador/solicitacoes" element={<RoleProtectedRoute tiposPermitidos={['DOADOR']}>
+      <PainelLayout><SolicitacoesRecebidas /></PainelLayout></RoleProtectedRoute>} />
+    <Route path="/painel/instituicao/doacoes" element={<RoleProtectedRoute tiposPermitidos={['INSTITUICAO']}>
+      <PainelLayout><FeedDoacoes /></PainelLayout></RoleProtectedRoute>} />
+    <Route path="/painel/instituicao/solicitacoes" element={<RoleProtectedRoute tiposPermitidos={['INSTITUICAO']}>
+      <PainelLayout><MinhasSolicitacoes /></PainelLayout></RoleProtectedRoute>} />
+    <Route path="/painel/instituicao/recebimento" element={<RoleProtectedRoute tiposPermitidos={['INSTITUICAO']}>
+      <PainelLayout><ConfirmarRecebimento /></PainelLayout></RoleProtectedRoute>} />
+    <Route path="/acesso-negado" element={<ProtectedRoute><AcessoNegado /></ProtectedRoute>} />
+    <Route path="/aprovacao-pendente" element={<ProtectedRoute><AprovacaoPendente /></ProtectedRoute>} />
+    <Route path="*" element={<section className="container section narrow"><h1>Página não encontrada</h1>
+      <p>O endereço solicitado não existe.</p><Link to="/">Voltar ao início</Link></section>} />
+  </Routes>;
 }
