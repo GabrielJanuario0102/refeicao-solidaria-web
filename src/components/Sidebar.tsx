@@ -17,6 +17,7 @@ export function Sidebar() {
       {usuario.tipo === 'INSTITUICAO' && <><NavLink to="/painel/instituicao/doacoes">Buscar doações</NavLink>
         <NavLink to="/painel/instituicao/solicitacoes">Minhas solicitações</NavLink>
         <NavLink to="/painel/instituicao/recebimento">Confirmar recebimento</NavLink></>}
+      {usuario.tipo === 'VOLUNTARIO' && <><NavLink to="/painel/voluntario/transportes">Transportes disponíveis</NavLink><NavLink to="/painel/voluntario/coletas">Coletas e entregas</NavLink><NavLink to="/painel/voluntario/historico">Histórico</NavLink></>}
       <NavLink to="/">Página inicial</NavLink>
     </nav></aside>;
 }

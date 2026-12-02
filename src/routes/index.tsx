@@ -1,3 +1,7 @@
+import { PainelVoluntario } from '../components/PainelVoluntario';
+import { ConsultarTransportes } from '../components/ConsultarTransportes';
+import { GestaoColetaEntrega } from '../components/GestaoColetaEntrega';
+import { HistoricoTransportes } from '../components/HistoricoTransportes';
 import { Link, Navigate, Route, Routes } from 'react-router-dom';
 import { Home } from '../pages/Home';
 import { Sobre } from '../pages/Sobre';
@@ -38,7 +42,7 @@ export function AppRoutes() {
     <Route path="/area-demo" element={<IrParaMeuPainel />} />
     <Route path="/painel" element={<ProtectedRoute><IrParaMeuPainel /></ProtectedRoute>} />
     {perfis.map(({ tipo, caminho }) => <Route key={tipo} path={`/painel/${caminho}`}
-      element={<RoleProtectedRoute tiposPermitidos={[tipo]}><PainelPerfil tipo={tipo} /></RoleProtectedRoute>} />)}
+      element={<RoleProtectedRoute tiposPermitidos={[tipo]}>{tipo === 'VOLUNTARIO' ? <PainelLayout><PainelVoluntario /></PainelLayout> : <PainelPerfil tipo={tipo} />}</RoleProtectedRoute>} />)}
     <Route path="/painel/doador/publicar" element={<RoleProtectedRoute tiposPermitidos={['DOADOR']}>
       <PainelLayout><FormularioDoacao /></PainelLayout></RoleProtectedRoute>} />
     <Route path="/painel/doador/anuncios" element={<RoleProtectedRoute tiposPermitidos={['DOADOR']}>
@@ -51,6 +55,9 @@ export function AppRoutes() {
       <PainelLayout><MinhasSolicitacoes /></PainelLayout></RoleProtectedRoute>} />
     <Route path="/painel/instituicao/recebimento" element={<RoleProtectedRoute tiposPermitidos={['INSTITUICAO']}>
       <PainelLayout><ConfirmarRecebimento /></PainelLayout></RoleProtectedRoute>} />
+    <Route path="/painel/voluntario/transportes" element={<RoleProtectedRoute tiposPermitidos={['VOLUNTARIO']}><PainelLayout><ConsultarTransportes /></PainelLayout></RoleProtectedRoute>} />
+    <Route path="/painel/voluntario/coletas" element={<RoleProtectedRoute tiposPermitidos={['VOLUNTARIO']}><PainelLayout><GestaoColetaEntrega /></PainelLayout></RoleProtectedRoute>} />
+    <Route path="/painel/voluntario/historico" element={<RoleProtectedRoute tiposPermitidos={['VOLUNTARIO']}><PainelLayout><HistoricoTransportes /></PainelLayout></RoleProtectedRoute>} />
     <Route path="/acesso-negado" element={<ProtectedRoute><AcessoNegado /></ProtectedRoute>} />
     <Route path="/aprovacao-pendente" element={<ProtectedRoute><AprovacaoPendente /></ProtectedRoute>} />
     <Route path="*" element={<section className="container section narrow"><h1>Página não encontrada</h1>
