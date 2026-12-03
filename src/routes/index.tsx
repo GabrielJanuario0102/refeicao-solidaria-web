@@ -1,3 +1,8 @@
+import { GerenciarCadastrosAdmin } from '../components/GerenciarCadastrosAdmin';
+import { GerenciarDenunciasAdmin } from '../components/GerenciarDenunciasAdmin';
+import { RelatoriosAdmin } from '../components/RelatoriosAdmin';
+import { PerfilConfiguracoes } from '../components/PerfilConfiguracoes';
+import { EstadosInterface } from '../components/EstadosInterface';
 import { PainelVoluntario } from '../components/PainelVoluntario';
 import { ConsultarTransportes } from '../components/ConsultarTransportes';
 import { GestaoColetaEntrega } from '../components/GestaoColetaEntrega';
@@ -58,6 +63,11 @@ export function AppRoutes() {
     <Route path="/painel/voluntario/transportes" element={<RoleProtectedRoute tiposPermitidos={['VOLUNTARIO']}><PainelLayout><ConsultarTransportes /></PainelLayout></RoleProtectedRoute>} />
     <Route path="/painel/voluntario/coletas" element={<RoleProtectedRoute tiposPermitidos={['VOLUNTARIO']}><PainelLayout><GestaoColetaEntrega /></PainelLayout></RoleProtectedRoute>} />
     <Route path="/painel/voluntario/historico" element={<RoleProtectedRoute tiposPermitidos={['VOLUNTARIO']}><PainelLayout><HistoricoTransportes /></PainelLayout></RoleProtectedRoute>} />
+    <Route path="/painel/admin/cadastros" element={<RoleProtectedRoute tiposPermitidos={['ADMIN']}><PainelLayout><GerenciarCadastrosAdmin /></PainelLayout></RoleProtectedRoute>} />
+    <Route path="/painel/admin/denuncias" element={<RoleProtectedRoute tiposPermitidos={['ADMIN']}><PainelLayout><GerenciarDenunciasAdmin /></PainelLayout></RoleProtectedRoute>} />
+    <Route path="/painel/admin/relatorios" element={<RoleProtectedRoute tiposPermitidos={['ADMIN']}><PainelLayout><RelatoriosAdmin /></PainelLayout></RoleProtectedRoute>} />
+    <Route path="/painel/perfil" element={<ProtectedRoute><PainelLayout><PerfilConfiguracoes /></PainelLayout></ProtectedRoute>} />
+    <Route path="/painel/estados" element={<ProtectedRoute><PainelLayout><EstadosInterface /></PainelLayout></ProtectedRoute>} />
     <Route path="/acesso-negado" element={<ProtectedRoute><AcessoNegado /></ProtectedRoute>} />
     <Route path="/aprovacao-pendente" element={<ProtectedRoute><AprovacaoPendente /></ProtectedRoute>} />
     <Route path="*" element={<section className="container section narrow"><h1>Página não encontrada</h1>

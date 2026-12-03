@@ -1,0 +1,6 @@
+import { useState, type FormEvent } from 'react';import { useAuth } from '../contexts/AuthContext';
+export function PerfilConfiguracoes(){const {usuario,login}=useAuth();const [nome,setNome]=useState(usuario?.nome??'');const [telefone,setTelefone]=useState(usuario?.telefone??'');const [msg,setMsg]=useState('');
+ function salvar(e:FormEvent<HTMLFormElement>){e.preventDefault();if(!usuario)return;if(!nome.trim()){setMsg('Informe seu nome.');return;}login({...usuario,nome:nome.trim(),telefone:telefone.trim()});setMsg('Dados atualizados nesta sessão demonstrativa.');}
+ return <section className="s6-conteudo"><h1>Meu perfil</h1><p>Os ajustes são salvos somente neste navegador.</p>
+ <form className="s6-item" onSubmit={salvar}><label>Nome completo<input value={nome} onChange={e=>setNome(e.target.value)} required maxLength={120}/></label><label>E-mail<input value={usuario?.email??''} disabled/></label><label>Perfil<input value={usuario?.tipo??''} disabled/></label><label>Telefone<input value={telefone} onChange={e=>setTelefone(e.target.value)} maxLength={25}/></label><button type="submit">Salvar alterações</button></form>{msg&&<p role="status" className="s6-feedback">{msg}</p>}</section>;
+}
